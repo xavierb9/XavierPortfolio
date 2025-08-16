@@ -1,7 +1,8 @@
 /* Body */
 body {
   background-color: black;
-  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  /* background-image: url("https://www.transparenttextures.com/patterns/stardust.png"); */
+  background-image: url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Feu-images.contentstack.com%2Fv3%2Fassets%2Fblt95b381df7c12c15d%2Fblt1e59d2ca22c813dc%2F636bf66f86076c5c50f7929c%2Fdoometernal.jpg&f=1&nofb=1&ipt=bfc5c62a65412566eee451f549879e78ebd15f29a4864ad7a07a4e03907d3da0");
   color: #00ffcc;
   font-family: 'Press Start 2P', cursive, monospace;
   margin: 0;
