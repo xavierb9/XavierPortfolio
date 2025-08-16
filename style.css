@@ -1,124 +1,215 @@
-/* Body */
+:root {
+    --site-bg: url('https://www.transparenttextures.com/patterns/stardust.png');
+    --main-bg: url('images/nothing.png');
+    --gradient-bg: linear-gradient(0deg, #0000 0%, #1c246288 33%, #18084388 90%);
+    --accent-color: #00ff00;        /* neon green accent */
+    --link-color: #33ff33;          /* bright green for links */
+    --bg-color: #0a0a0a;            /* very dark background */
+    --text-color: #00ff66;          /* greenish text */
+    --text-color2: #e5ffe5;         /* lighter green/white for contrast */
+    --favorite-color: #00cc00;      /* darker green for highlights */
+    
+    --glow-color: #00ff99;          /* subtle neon glow for text or buttons */
+}
+
+/* this applies to all the content */
+* {
+    color: var(--text-color);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-shadow: 2px 2px 5px var(--bg-color);
+    
+    /* custom scrollbars*/
+    scrollbar-color: var(--favorite-color) var(--bg-color);
+    scrollbar-width: thin;
+}
+
+/* text selection */
+::selection {
+    background: var(--favorite-color);
+    color: var(--bg-color);
+}
+
+html {scroll-behavior: smooth;}
+
 body {
-  background-color: black;
-  /* background-image: url("https://www.transparenttextures.com/patterns/stardust.png"); */
-  background-image: url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Feu-images.contentstack.com%2Fv3%2Fassets%2Fblt95b381df7c12c15d%2Fblt1e59d2ca22c813dc%2F636bf66f86076c5c50f7929c%2Fdoometernal.jpg&f=1&nofb=1&ipt=bfc5c62a65412566eee451f549879e78ebd15f29a4864ad7a07a4e03907d3da0");
-  color: #00ffcc;
-  font-family: 'Press Start 2P', cursive, monospace;
-  margin: 0;
-  padding: 20px;
-  text-align: center;
+    margin: 0;
+    background-color: var(--bg-color);
+    background-image: var(--site-bg);
+/* you can add a background-position if you don't want it to be top left! this one is set to not tile */
+    background-repeat: no-repeat;
+}
+/* i think having better line spacing helps text to be more readable, but you can remove it if you want */
+p {line-height: 1.5em;}
+
+/* this is your site title displayed at the top of the page */
+.titlename h1 {
+    margin: 1em auto;
+    max-width: 960px;
+    padding-left: 1em;
+/* you can change the text-align to center or right if you want it placed differently */
+    text-align: left;
+    color: var(--text-color2);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
 }
 
-/* Headings */
-@keyframes flicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: 0.5; }
+.title-gif {
+    height: 60px;               /* scale gif to match text size */
+    width: auto;
 }
 
-h1 {
-  color: white; 
-  font-family: 'Rubik Glitch', sans-serif;
-  text-shadow: 0 0 2px black, 0 0 5px #0ff, 0 0 10px #0ff;
-  font-size: 60px;
-  margin-bottom: 20px;
-  animation: flicker 2s infinite;
-  transform: skewX(-10deg);
+nav {
+    padding: 0 1em 1em 1em;
+    font-weight: bold;
 }
 
-/* Headings 2 & 3 */
-h2, h3 {
-  color: green; 
-  text-shadow: 0 0 1px green, 0 0 3px green;
-  margin-bottom: 10px;
+nav ul {
+    max-width: 960px;
+    margin: auto;
+    line-height: 3rem;
+/* this stuff makes it wrap around on mobile */
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+/* this line takes away the dot in front of the list items */
+    list-style-type: none;
+/* list items have default padding but we don't need it for these */
+    padding-left: 0;
+/* and this spaces out the buttons so they're not touching */
+    justify-content: space-evenly;
+}
+nav li a {
+    background-color: var(--bg-color);
+    border: 1px solid var(--favorite-color);
+    padding: .5em 3em;
+/* this takes away the link underline */
+    text-decoration: none;
+/* and this part is animation! */
+    transition: color 400ms ease-out, border-color 400ms ease-out;
+}
+nav li a:hover {
+    border: 1px solid var(--accent-color);
 }
 
-/* Links */
 a {
-  color: #ffff00; 
-  text-decoration: none;
-  font-weight: bold;
+    color: var(--link-color);
+    transition: color 400ms ease-out;
 }
-
+a:visited {
+    color: var(--favorite-color);
+}
 a:hover {
-  color: #ff6600;
-  text-shadow: 0 0 5px #ff6600, 0 0 10px #ffaa33;
+    color: var(--text-color2);
 }
 
-/* Introduction Section */
-.introduction {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 50px;
-  gap: 40px;
-  text-align: left;
+/* you can change this to lots of things. i picked a star! */
+ul { list-style-type: "✦ "; }
+
+#sidebar {
+   /*background-image: var(--main-bg);*/
+    border: 1px solid var(--favorite-color);
+    min-width: 220px;
 }
 
-/* Paragraph text */
-.introduction p {
-  flex: 1;
-  font-family: 'VT323', monospace; /* retro terminal font, smoother */
-  font-size: 18px;
-  line-height: 1.6;
-  color: #00ffcc;
-  text-shadow: 0 0 3px #00ffcc, 0 0 6px #00ffff; /* subtle neon glow */
+#avatar {
+/* image size is 160px so i made its container a little bigger to fit the borders */
+    margin: 1em auto;
+    max-width: 164px;
+    max-height: 164px;
+}
+#avatar img {
+    background: var(--bg-color);
+    max-width: 160px;
+    border: 1px solid var(--favorite-color);
+    box-shadow: var(--accent-color) 0 0 4px;
 }
 
-/* Introduction image */
-.introduction img {
-  flex-shrink: 0;
-  width: 522px;
-  height: 466px;
-  border: 1px solid white;
-  box-shadow: 0 0 10px white, 0 0 20px #00ffff;
+#bio {
+    font-size: smaller;
+    margin: 1em;
+    background: var(--bg-color);
+    border: 1px solid var(--favorite-color);
+    box-shadow: var(--accent-color) 0 0 4px;
+}
+#bio p {
+    margin: 1em;
+    color: var(--text-color2);
 }
 
-/* Responsive stacking on small screens */
-@media (max-width: 800px) {
-  .introduction {
-    flex-direction: column;
+#content {
+    display: flex;
+    max-width: 960px;
+    margin: auto;
+}
+
+main {
+    /*background-image: var(--main-bg);
+    background-repeat: repeat; */
+    image-rendering: pixelated;
+    max-width: 800px;
+    margin: auto;
+    border: 1px solid var(--favorite-color);
+    color: var(--accent-color);
+    max-height: 600px;
+    overflow:auto;
+}
+
+.prose {
+/* i couldn't put padding on main without it cutting off the background, so the padding is here... sorry if this extra class is a little inconvenient */
+    background: var(--gradient-bg);
+    margin: 0;
+    padding: 1em;
+}
+
+/* made this a class so i can change it to be centered on mobile */
+.img-right img {
+    float: right;
+    max-width: 300px;   /* cap the max size on desktop */
+    width: 100%;        /* still let it shrink if the screen is smaller */
+    height: auto;       /* keeps correct aspect ratio */
+    margin: 0.5em;      /* adds breathing room so text isn’t squished */
+    border: 1px solid var(--favorite-color);
+    box-shadow: var(--accent-color) 0 0 6px;
+}
+
+footer {
     text-align: center;
-  }
-
-  .introduction img {
-    margin-top: 20px;
-  }
+    font-size: small;
+    padding: 1em;
 }
 
-/* Project Section */
-.project {
-  display: flex;
-  align-items: flex-start;  /* top-align text and image */
-  gap: 40px;                /* space between image and blurb */
-  margin: 20px 0;
-}
-
-.project img {
-  flex-shrink: 0;
-  width: 480px;             /* scaled down from 960 for page layout */
-  height: 300px;            /* maintains aspect ratio */
-  border: 1px solid white;
-  box-shadow: 0 0 10px white, 0 0 20px #00ffff;
-}
-
-.project-blurb {
-  flex: 1;
-  color: #00ffcc;
-  text-align: left;
-}
-
-.project-blurb h2 {
-  font-family: 'Rubik Glitch', sans-serif;
-  color: #ff00ff;
-  font-size: 32px;
-  text-shadow: 0 0 2px black, 0 0 5px #ff00ff, 0 0 10px #ff66ff;
-  margin-bottom: 10px;
-}
-
-.project-blurb p {
-  font-family: 'VT323', monospace;  /* readable retro font */
-  font-size: 16px;
-  line-height: 1.5;
-  text-shadow: 0 0 2px #00ffcc, 0 0 5px #00ffff;
+/* these are the mobile styles! */
+@media only screen and (max-width: 800px) {
+    #content {
+        flex-wrap: wrap;
+    }
+    #sidebar {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        padding-top: 2em;
+    }
+    #avatar {margin: 0 1em;}
+    #bio {width: 50%;}
+    #sidebar ul {   
+        margin: 0 1em;
+        display: flex;
+        flex-wrap: wrap;
+        line-height: 2em;
+        padding-left: 0;
+    }
+    #sidebar li {
+        margin: .3em 1em;
+    }
+    main {
+/* remove scrollbar for mobile */
+        max-height: fit-content;
+    }
+    .img-right {
+        float: none;
+        text-align: center;
+    }
 }
