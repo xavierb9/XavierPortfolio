@@ -1,0 +1,123 @@
+/* Body */
+body {
+  background-color: black;
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  color: #00ffcc;
+  font-family: 'Press Start 2P', cursive, monospace;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Headings */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.5; }
+}
+
+h1 {
+  color: white; 
+  font-family: 'Rubik Glitch', sans-serif;
+  text-shadow: 0 0 2px black, 0 0 5px #0ff, 0 0 10px #0ff;
+  font-size: 60px;
+  margin-bottom: 20px;
+  animation: flicker 2s infinite;
+  transform: skewX(-10deg);
+}
+
+/* Headings 2 & 3 */
+h2, h3 {
+  color: green; 
+  text-shadow: 0 0 1px green, 0 0 3px green;
+  margin-bottom: 10px;
+}
+
+/* Links */
+a {
+  color: #ffff00; 
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #ff6600;
+  text-shadow: 0 0 5px #ff6600, 0 0 10px #ffaa33;
+}
+
+/* Introduction Section */
+.introduction {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 50px;
+  gap: 40px;
+  text-align: left;
+}
+
+/* Paragraph text */
+.introduction p {
+  flex: 1;
+  font-family: 'VT323', monospace; /* retro terminal font, smoother */
+  font-size: 18px;
+  line-height: 1.6;
+  color: #00ffcc;
+  text-shadow: 0 0 3px #00ffcc, 0 0 6px #00ffff; /* subtle neon glow */
+}
+
+/* Introduction image */
+.introduction img {
+  flex-shrink: 0;
+  width: 522px;
+  height: 466px;
+  border: 1px solid white;
+  box-shadow: 0 0 10px white, 0 0 20px #00ffff;
+}
+
+/* Responsive stacking on small screens */
+@media (max-width: 800px) {
+  .introduction {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .introduction img {
+    margin-top: 20px;
+  }
+}
+
+/* Project Section */
+.project {
+  display: flex;
+  align-items: flex-start;  /* top-align text and image */
+  gap: 40px;                /* space between image and blurb */
+  margin: 20px 0;
+}
+
+.project img {
+  flex-shrink: 0;
+  width: 480px;             /* scaled down from 960 for page layout */
+  height: 300px;            /* maintains aspect ratio */
+  border: 1px solid white;
+  box-shadow: 0 0 10px white, 0 0 20px #00ffff;
+}
+
+.project-blurb {
+  flex: 1;
+  color: #00ffcc;
+  text-align: left;
+}
+
+.project-blurb h2 {
+  font-family: 'Rubik Glitch', sans-serif;
+  color: #ff00ff;
+  font-size: 32px;
+  text-shadow: 0 0 2px black, 0 0 5px #ff00ff, 0 0 10px #ff66ff;
+  margin-bottom: 10px;
+}
+
+.project-blurb p {
+  font-family: 'VT323', monospace;  /* readable retro font */
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: 0 0 2px #00ffcc, 0 0 5px #00ffff;
+}
